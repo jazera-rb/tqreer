@@ -79,7 +79,7 @@ var PT=["ورشة عمل","لقاء","تقرير اجتماع","حلقة نقا�
 function opts(a){return a.map(function(x){return "<option>"+x+"</option>"}).join("")}
 $("ptype").innerHTML=opts(PT);$("day").innerHTML=opts(DY);
 var IDS=["h1","h2","h3","h4","cat","title","topic","loc","spec","target","ptype","gdate","day","hijri","objs","recs","tchs","stus","exl","ex","prl","pr"],K="rpt-v2",IM=[];
-var DEF={h1:"المملكة العربية السعودية",h2:"وزارة التعليم",h3:"الإدارة العامة للتعليم بمنطقة الرياض",h4:"ثانوية الجزيرة",cat:"جلسات مجلس الطلاب",title:"اجتماع مجلس الطلاب",spec:"عام",exl:"المنفذ",prl:"مدير المدرسة"};
+var DEF={h1:"المملكة العربية السعودية",h2:"وزارة التعليم",h3:"الإدارة العامة للتعليم بمنطقة الرياض",h4:"ثانوية الجزيرة",cat:"",title:"",spec:"عام",exl:"المنفذ",prl:"مدير المدرسة"};
 var tm;function save(){clearTimeout(tm);tm=setTimeout(function(){try{var s={};IDS.forEach(function(i){s[i]=$(i).value});localStorage.setItem(K,JSON.stringify(s))}catch(e){}},400)}
 document.addEventListener("input",save);document.addEventListener("change",save);
 var st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}

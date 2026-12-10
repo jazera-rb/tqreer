@@ -18,8 +18,7 @@ label{display:flex;justify-content:space-between;align-items:center;font-size:.8
 input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:9px 10px}
 textarea{min-height:96px;resize:vertical}.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 @media (max-width:520px){.g2{grid-template-columns:1fr}}
-.ai{border:0;background:var(--nv);color:#fff;border-radius:999px;padding:3px 12px;font:inherit;font-size:.8rem;cursor:pointer}
-.ai:disabled{opacity:.5}.hint{font-size:.8rem;color:var(--mut);margin:2px 0}.opts-row{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 2px}.chk{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:.84rem;color:var(--tx);cursor:pointer;justify-content:flex-start}.chk input{width:auto;margin:0;accent-color:var(--ac)}.ai-cfg{margin-top:6px;font-size:.82rem}.g2-stu{display:grid;grid-template-columns:1.3fr 1fr;gap:0 8px}@media (max-width:520px){.g2-stu{grid-template-columns:1fr}}#aiModal{position:fixed;inset:0;z-index:60;background:rgba(15,20,25,.72);display:flex;align-items:center;justify-content:center;padding:16px}#aiModal[hidden]{display:none}.ai-box{width:100%;max-width:480px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.3)}.ai-box h3{margin:0 0 6px;color:var(--ac);font-size:1.05rem}.ai-ctx{font-size:.8rem;color:var(--mut);background:var(--bg);padding:6px 10px;border-radius:8px;margin-bottom:8px}.ai-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ai-acts .go{padding:9px 14px;font-size:.88rem}.ai-sec{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.hint{font-size:.8rem;color:var(--mut);margin:2px 0}.opts-row{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 2px}.chk{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:.84rem;color:var(--tx);cursor:pointer;justify-content:flex-start}.chk input{width:auto;margin:0;accent-color:var(--ac)}.g2-stu{display:grid;grid-template-columns:1.3fr 1fr;gap:0 8px}@media (max-width:520px){.g2-stu{grid-template-columns:1fr}}
 .ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.th{position:relative}.th img{height:74px;border-radius:8px;border:1px solid var(--bd)}
 .th button{position:absolute;top:-6px;left:-6px;border:0;border-radius:50%;width:22px;height:22px;background:#c0392b;color:#fff;cursor:pointer}
 .bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;align-items:center}
@@ -35,7 +34,6 @@ textarea{min-height:96px;resize:vertical}.g2{display:grid;grid-template-columns:
 <p class="hint">كل خانة فيها قائمة اقتراحات، ويمكنك الكتابة بحرية. يُحفظ النص على جهازك تلقائياً (الصور لا تُحفظ).</p>
 <details><summary>الترويسة (تُعبأ مرة واحدة)</summary>
 <input id="h1" aria-label="سطر 1"><input id="h2" aria-label="سطر 2"><input id="h3" aria-label="سطر 3"><input id="h4" aria-label="سطر 4">
-<label for="aiKey" class="ai-cfg">مفتاح Gemini API للذكاء الاصطناعي (اختياري — يُحفظ على جهازك فقط)</label><input id="aiKey" type="password" placeholder="اتركه فارغاً لاستخدام الصياغة الذكية المدمجة">
 </details>
 <section><h2>بيانات الجلسة</h2>
 <label for="cat">الفئة (الشريط العلوي)</label><input id="cat" list="l-cat">
@@ -49,9 +47,9 @@ textarea{min-height:96px;resize:vertical}.g2{display:grid;grid-template-columns:
 <div><label for="day">اليوم</label><select id="day"></select></div></div>
 <label for="hijri">التاريخ الهجري (يُحسب تلقائياً ويمكن تعديله)</label><input id="hijri"></section>
 <section><h2>الأهداف</h2>
-<label for="objs"><span>اكتب كل هدف في سطر</span><button type="button" class="ai" data-ai="objs">✨ صياغة بالذكاء الاصطناعي</button></label><textarea id="objs"></textarea></section>
+<label for="objs">اكتب كل هدف في سطر</label><textarea id="objs"></textarea></section>
 <section><h2>التوصيات</h2>
-<label for="recs"><span>اكتب كل توصية في سطر</span><button type="button" class="ai" data-ai="recs">✨ صياغة بالذكاء الاصطناعي</button></label><textarea id="recs"></textarea></section>
+<label for="recs">اكتب كل توصية في سطر</label><textarea id="recs"></textarea></section>
 <section><h2>الشواهد (صور)</h2><input id="imgs" type="file" accept="image/*" multiple><div class="ph" id="ph"></div></section>
 <section><h2>كشف الحضور</h2>
 <div class="g2"><div><label for="tchs">أسماء المعلمين (اسم في كل سطر)</label><textarea id="tchs"></textarea>
@@ -63,15 +61,6 @@ textarea{min-height:96px;resize:vertical}.g2{display:grid;grid-template-columns:
 </main>
 <div class="bar"><button class="go" type="button" id="prv">👁 معاينة</button><button class="go" type="button" id="exp">📝 Word</button><button class="go" type="button" id="pdf">📄 PDF</button><button class="go" type="button" id="shr">↗️ مشاركة</button><span id="msg" aria-live="polite"></span></div>
 <div id="rep" aria-hidden="true"></div>
-<div id="aiModal" hidden><div class="ai-box" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
-<h3 id="aiTitle">مساعد الصياغة بالذكاء الاصطناعي</h3>
-<div class="ai-ctx" id="aiCtx"></div>
-<label for="aiPrompt">اكتب أمرك أو ما تريد التركيز عليه (اختياري)</label>
-<textarea id="aiPrompt" placeholder="مثال: اقترح 4 أهداف تركز على الانضباط والعمل الجماعي، أو: أعد الصياغة بأسلوب رسمي موجز..." style="min-height:80px"></textarea>
-<div id="aiKeyWrap" style="margin-top:8px"><label for="aiKeyModal">مفتاح Gemini API المجاني (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--ac)">احصل عليه من هنا</a>)</label><input id="aiKeyModal" type="password" placeholder="AIza..."></div>
-<p class="hint" id="aiMsg" style="margin-top:6px"></p>
-<div class="ai-acts"><button type="button" class="go" id="aiRun">✨ صياغة الآن</button><button type="button" class="go ai-sec" id="aiCopy">📋 نسخ الأمر</button><button type="button" class="go ai-sec" id="aiClose">إغلاق</button></div>
-</div></div>
 <div id="pv" hidden><div id="pvb"><button class="go" id="pvx" type="button">إغلاق</button><button class="go" id="pvp" type="button">تصدير PDF</button><button class="go" id="pvd" type="button">تصدير Word</button></div><div id="pvs"><div id="pvw"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -91,7 +80,7 @@ Object.keys(DL).forEach(function(k){var d=document.createElement("datalist");d.i
 var PT=["ورشة عمل","لقاء","تقرير اجتماع","حلقة نقاش","تبادل زيارات","دورة تدريبية","محاضرة","ندوة","مبادرة","مسابقة","فعالية","أخرى"],DY=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
 function opts(a){return a.map(function(x){return "<option>"+x+"</option>"}).join("")}
 $("ptype").innerHTML=opts(PT);$("day").innerHTML=opts(DY);
-var IDS=["h1","h2","h3","h4","cat","title","topic","loc","spec","target","ptype","ptypeOther","gdate","day","hijri","objs","recs","tchs","stus","stuClasses","exl","ex","prl","pr","aiKey"],CHKS=["tchSig","stuSig"],K="rpt-v2",IM=[];
+var IDS=["h1","h2","h3","h4","cat","title","topic","loc","spec","target","ptype","ptypeOther","gdate","day","hijri","objs","recs","tchs","stus","stuClasses","exl","ex","prl","pr"],CHKS=["tchSig","stuSig"],K="rpt-v2",IM=[];
 var DEF={h1:"المملكة العربية السعودية",h2:"وزارة التعليم",h3:"الإدارة العامة للتعليم بمنطقة الرياض",h4:"ثانوية الجزيرة",cat:"",title:"",spec:"عام",exl:"المنفذ",prl:"مدير المدرسة"};
 var DEF_CHK={tchSig:true,stuSig:true};
 var tm;function save(){clearTimeout(tm);tm=setTimeout(function(){try{var s={};IDS.forEach(function(i){s[i]=$(i).value});CHKS.forEach(function(c){s[c]=$(c).checked});localStorage.setItem(K,JSON.stringify(s))}catch(e){}},400)}
@@ -120,70 +109,7 @@ $("clr").onclick=function(){
 function ph(){var h=$("ph");h.innerHTML="";IM.forEach(function(m,i){var d=document.createElement("div");d.className="th";var im=new Image();im.src=m.d;var b=document.createElement("button");b.type="button";b.textContent="×";b.onclick=function(){IM.splice(i,1);ph()};d.appendChild(im);d.appendChild(b);h.appendChild(d)})}
 $("imgs").addEventListener("change",function(e){[].forEach.call(e.target.files,function(f){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);IM.push({d:c.toDataURL("image/jpeg",.8),w:c.width,h:c.height});URL.revokeObjectURL(u);ph()};im.src=u});e.target.value=""});
 
-/* AI */
 function msg(t){$("msg").textContent=t}
-var aiTargetId="objs";
-function buildAiPrompt(id,inst){
-  var nm=id==="objs"?"الأهداف":"التوصيات",ta=$(id),t=ta.value.trim();
-  var ctx=[
-    "الفئة: "+($("cat").value.trim()||"غير محددة"),
-    "عنوان التقرير: "+($("title").value.trim()||"غير محدد"),
-    "موضوع الجلسة: "+($("topic").value.trim()||"غير محدد"),
-    "التخصص: "+($("spec").value.trim()||"عام"),
-    "الفئة المستهدفة: "+($("target").value.trim()||"غير محددة"),
-    "نوع البرنامج: "+($("ptype").value==="أخرى"&&$("ptypeOther").value.trim()?$("ptypeOther").value.trim():$("ptype").value)
-  ].join("\n");
-  var req=inst?("توجيه المستخدم المطلوب تنفيذه بدقة:\n"+inst):"";
-  var base=t?("النص الحالي في خانة "+nm+":\n"+t+"\n\nالمطلوب: أعد صياغة "+nm+" وتطويرها بما يتوافق تماماً مع موضوع الجلسة وعنوان التقرير"+(inst?" وتوجيه المستخدم":"")+" بأسلوب تربوي سعودي رسمي موجز."):("المطلوب: اقترح 4 من "+nm+" الدقيقة والمناسبة تماماً لموضوع الجلسة وعنوان التقرير"+(inst?" وتوجيه المستخدم":"")+" بأسلوب تربوي سعودي رسمي موجز.");
-  return "أنت خبير تربوي في إعداد التقارير المدرسية الرسمية في المملكة العربية السعودية.\n\nبيانات التقرير:\n"+ctx+"\n\n"+(req?req+"\n\n":"")+base+"\n\nاكتب كل بند في سطر مستقل دون ترقيم أو رموز أو مقدمات أو شرح إضافي.";
-}
-document.querySelectorAll(".ai").forEach(function(b){b.onclick=function(){
-  aiTargetId=b.dataset.ai;
-  var nm=aiTargetId==="objs"?"الأهداف":"التوصيات";
-  $("aiTitle").textContent="مساعد الذكاء الاصطناعي — صياغة "+nm;
-  $("aiCtx").textContent="العنوان: "+($("title").value.trim()||"—")+" | الموضوع: "+($("topic").value.trim()||"—")+" | الفئة المستهدفة: "+($("target").value.trim()||"—");
-  $("aiKeyModal").value=$("aiKey")?$("aiKey").value:"";
-  $("aiMsg").textContent="";
-  $("aiModal").hidden=false;
-  $("aiPrompt").focus();
-}});
-$("aiClose").onclick=function(){$("aiModal").hidden=true};
-$("aiCopy").onclick=function(){
-  var p=buildAiPrompt(aiTargetId,$("aiPrompt").value.trim());
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(p).then(function(){$("aiMsg").textContent="تم نسخ الأمر الجاهز، الصقه في Gemini أو أي أداة ذكاء اصطناعي."}).catch(function(){$("aiMsg").textContent="تعذّر النسخ التلقائي."});
-  }else{
-    var ta=document.createElement("textarea");ta.value=p;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("aiMsg").textContent="تم نسخ الأمر الجاهز."}catch(e){$("aiMsg").textContent="تعذّر النسخ."}ta.remove();
-  }
-};
-$("aiRun").onclick=function(){
-  var k=$("aiKeyModal").value.trim();
-  if($("aiKey")){$("aiKey").value=k;save()}
-  if(!k){
-    $("aiMsg").textContent="للتفكير والصياغة المخصصة حسب أمرك، أدخل مفتاح Gemini API المجاني أعلاه أو اضغط «نسخ الأمر».";
-    $("aiKeyModal").focus();return;
-  }
-  var p=buildAiPrompt(aiTargetId,$("aiPrompt").value.trim()),btn=$("aiRun"),ta=$(aiTargetId);
-  btn.disabled=true;$("aiMsg").textContent="جارٍ التفكير والصياغة…";
-  fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(k),{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({contents:[{parts:[{text:p}]}]})
-  }).then(function(res){
-    if(!res.ok)throw new Error("HTTP "+res.status);
-    return res.json();
-  }).then(function(data){
-    var txt=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text||"";
-    var L=txt.split(/\r?\n+/).map(function(x){return x.replace(/^[\s\d\-\*•\.\)\u0660-\u0669]+/,"").trim()}).filter(Boolean);
-    if(!L.length)throw new Error("empty");
-    ta.value=L.join("\n");save();
-    $("aiModal").hidden=true;
-    msg("تمت الصياغة بالذكاء الاصطناعي، راجعها وعدّل.");
-  }).catch(function(err){
-    $("aiMsg").textContent="تعذّر الاتصال بـ Gemini ("+(err&&err.message?err.message:"تحقق من المفتاح أو الاتصال")+").";
-  }).then(function(){btn.disabled=false});
-};
-
 /* Word */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function L(s){return s.split(/\n+/).map(function(x){return x.trim()}).filter(Boolean)}

@@ -19,7 +19,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--i
 textarea{min-height:96px;resize:vertical}.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 @media (max-width:520px){.g2{grid-template-columns:1fr}}
 .ai{border:0;background:var(--nv);color:#fff;border-radius:999px;padding:3px 12px;font:inherit;font-size:.8rem;cursor:pointer}
-.ai:disabled{opacity:.5}.hint{font-size:.8rem;color:var(--mut);margin:2px 0}.opts-row{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 2px}.chk{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:.84rem;color:var(--tx);cursor:pointer;justify-content:flex-start}.chk input{width:auto;margin:0;accent-color:var(--ac)}.ai-cfg{margin-top:6px;font-size:.82rem}
+.ai:disabled{opacity:.5}.hint{font-size:.8rem;color:var(--mut);margin:2px 0}.opts-row{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 2px}.chk{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:.84rem;color:var(--tx);cursor:pointer;justify-content:flex-start}.chk input{width:auto;margin:0;accent-color:var(--ac)}.ai-cfg{margin-top:6px;font-size:.82rem}.g2-stu{display:grid;grid-template-columns:1.3fr 1fr;gap:0 8px}@media (max-width:520px){.g2-stu{grid-template-columns:1fr}}#aiModal{position:fixed;inset:0;z-index:60;background:rgba(15,20,25,.72);display:flex;align-items:center;justify-content:center;padding:16px}#aiModal[hidden]{display:none}.ai-box{width:100%;max-width:480px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.3)}.ai-box h3{margin:0 0 6px;color:var(--ac);font-size:1.05rem}.ai-ctx{font-size:.8rem;color:var(--mut);background:var(--bg);padding:6px 10px;border-radius:8px;margin-bottom:8px}.ai-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ai-acts .go{padding:9px 14px;font-size:.88rem}.ai-sec{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
 .ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.th{position:relative}.th img{height:74px;border-radius:8px;border:1px solid var(--bd)}
 .th button{position:absolute;top:-6px;left:-6px;border:0;border-radius:50%;width:22px;height:22px;background:#c0392b;color:#fff;cursor:pointer}
 .bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;align-items:center}
@@ -56,12 +56,22 @@ textarea{min-height:96px;resize:vertical}.g2{display:grid;grid-template-columns:
 <section><h2>كشف الحضور</h2>
 <div class="g2"><div><label for="tchs">أسماء المعلمين (اسم في كل سطر)</label><textarea id="tchs"></textarea>
 <div class="opts-row"><label class="chk"><input type="checkbox" id="tchSig" checked> خانة التوقيع</label></div></div>
-<div><label for="stus">أسماء الطلاب (اسم في كل سطر)</label><textarea id="stus" placeholder="اكتب اسم كل طالب في سطر"></textarea>
-<div class="opts-row"><input id="stuClass" placeholder="الصف (اختياري — يختفي إذا تُرك فارغاً)" style="flex:1;min-width:150px;padding:6px 10px;font-size:.86rem"><label class="chk"><input type="checkbox" id="stuSig" checked> خانة التوقيع</label></div></div></div></section>
+<div><div class="g2-stu"><div><label for="stus">أسماء الطلاب (اسم في كل سطر)</label><textarea id="stus"></textarea></div>
+<div><label for="stuClasses">الصف (صف في كل سطر)</label><textarea id="stuClasses" placeholder="اختياري — يختفي إذا تُرك فارغاً"></textarea></div></div>
+<div class="opts-row"><label class="chk"><input type="checkbox" id="stuSig" checked> خانة التوقيع</label></div></div></div></section>
 <section><h2>التوقيع</h2><div class="g2"><div><label for="exl">مسمى المنفذ</label><input id="exl" list="l-exl"></div><div><label for="ex">اسم المنفذ</label><input id="ex"></div><div><label for="prl">مسمى المعتمد</label><input id="prl" list="l-prl"></div><div><label for="pr">اسم المعتمد</label><input id="pr"></div></div></section>
 </main>
 <div class="bar"><button class="go" type="button" id="prv">👁 معاينة</button><button class="go" type="button" id="exp">📝 Word</button><button class="go" type="button" id="pdf">📄 PDF</button><button class="go" type="button" id="shr">↗️ مشاركة</button><span id="msg" aria-live="polite"></span></div>
 <div id="rep" aria-hidden="true"></div>
+<div id="aiModal" hidden><div class="ai-box" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+<h3 id="aiTitle">مساعد الصياغة بالذكاء الاصطناعي</h3>
+<div class="ai-ctx" id="aiCtx"></div>
+<label for="aiPrompt">اكتب أمرك أو ما تريد التركيز عليه (اختياري)</label>
+<textarea id="aiPrompt" placeholder="مثال: اقترح 4 أهداف تركز على الانضباط والعمل الجماعي، أو: أعد الصياغة بأسلوب رسمي موجز..." style="min-height:80px"></textarea>
+<div id="aiKeyWrap" style="margin-top:8px"><label for="aiKeyModal">مفتاح Gemini API المجاني (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--ac)">احصل عليه من هنا</a>)</label><input id="aiKeyModal" type="password" placeholder="AIza..."></div>
+<p class="hint" id="aiMsg" style="margin-top:6px"></p>
+<div class="ai-acts"><button type="button" class="go" id="aiRun">✨ صياغة الآن</button><button type="button" class="go ai-sec" id="aiCopy">📋 نسخ الأمر</button><button type="button" class="go ai-sec" id="aiClose">إغلاق</button></div>
+</div></div>
 <div id="pv" hidden><div id="pvb"><button class="go" id="pvx" type="button">إغلاق</button><button class="go" id="pvp" type="button">تصدير PDF</button><button class="go" id="pvd" type="button">تصدير Word</button></div><div id="pvs"><div id="pvw"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -81,7 +91,7 @@ Object.keys(DL).forEach(function(k){var d=document.createElement("datalist");d.i
 var PT=["ورشة عمل","لقاء","تقرير اجتماع","حلقة نقاش","تبادل زيارات","دورة تدريبية","محاضرة","ندوة","مبادرة","مسابقة","فعالية","أخرى"],DY=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
 function opts(a){return a.map(function(x){return "<option>"+x+"</option>"}).join("")}
 $("ptype").innerHTML=opts(PT);$("day").innerHTML=opts(DY);
-var IDS=["h1","h2","h3","h4","cat","title","topic","loc","spec","target","ptype","ptypeOther","gdate","day","hijri","objs","recs","tchs","stus","stuClass","exl","ex","prl","pr","aiKey"],CHKS=["tchSig","stuSig"],K="rpt-v2",IM=[];
+var IDS=["h1","h2","h3","h4","cat","title","topic","loc","spec","target","ptype","ptypeOther","gdate","day","hijri","objs","recs","tchs","stus","stuClasses","exl","ex","prl","pr","aiKey"],CHKS=["tchSig","stuSig"],K="rpt-v2",IM=[];
 var DEF={h1:"المملكة العربية السعودية",h2:"وزارة التعليم",h3:"الإدارة العامة للتعليم بمنطقة الرياض",h4:"ثانوية الجزيرة",cat:"",title:"",spec:"عام",exl:"المنفذ",prl:"مدير المدرسة"};
 var DEF_CHK={tchSig:true,stuSig:true};
 var tm;function save(){clearTimeout(tm);tm=setTimeout(function(){try{var s={};IDS.forEach(function(i){s[i]=$(i).value});CHKS.forEach(function(c){s[c]=$(c).checked});localStorage.setItem(K,JSON.stringify(s))}catch(e){}},400)}
@@ -91,6 +101,7 @@ IDS.forEach(function(i){var v=st[i]!=null?st[i]:DEF[i];if(v!=null)$(i).value=v})
 CHKS.forEach(function(c){$(c).checked=st[c]!=null?!!st[c]:DEF_CHK[c]});
 function syncPtypeOther(){$("ptypeOther").style.display=$("ptype").value==="أخرى"?"":"none"}
 $("ptype").addEventListener("change",syncPtypeOther);syncPtypeOther();
+if(!$("stus").value&&Array.isArray(st.stuRows)&&st.stuRows.length){$("stus").value=st.stuRows.map(function(r){return r.nm||""}).filter(Boolean).join("\n");$("stuClasses").value=st.stuRows.map(function(r){return r.cl||""}).join("\n").trim()}
 function dd(){var v=$("gdate").value;if(!v)return;var d=new Date(v+"T12:00:00");
   $("day").value=new Intl.DateTimeFormat("ar-SA",{weekday:"long"}).format(d);
   var p={};new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(d).forEach(function(x){p[x.type]=x.value});
@@ -98,7 +109,7 @@ function dd(){var v=$("gdate").value;if(!v)return;var d=new Date(v+"T12:00:00");
 $("gdate").addEventListener("change",dd);
 if(!$("gdate").value){$("gdate").value=new Date().toISOString().slice(0,10);dd()}
 $("clr").onclick=function(){
-  ["cat","title","topic","loc","spec","target","objs","recs","tchs","stus","stuClass","ex","pr"].forEach(function(i){$(i).value=""});
+  ["cat","title","topic","loc","spec","target","objs","recs","tchs","stus","stuClasses","ex","pr"].forEach(function(i){$(i).value=""});
   $("exl").value=DEF.exl;$("prl").value=DEF.prl;$("ptype").value=PT[0];$("ptypeOther").value="";syncPtypeOther();
   $("gdate").value=new Date().toISOString().slice(0,10);dd();
   CHKS.forEach(function(c){$(c).checked=DEF_CHK[c]});
@@ -111,41 +122,50 @@ $("imgs").addEventListener("change",function(e){[].forEach.call(e.target.files,f
 
 /* AI */
 function msg(t){$("msg").textContent=t}
-function smartDraft(id,t){
-  var tp=$("topic").value.trim()||$("title").value.trim()||$("cat").value.trim()||"البرنامج المدرسي";
-  var tg=$("target").value.trim()||"المشاركين";
-  var pt=$("ptype").value.trim()||"البرنامج";
-  if(t){
-    var lines=t.split(/\n+/).map(function(x){return x.replace(/^[\s\d\-\*•\.\)\u0660-\u0669]+/,"").trim()}).filter(Boolean);
-    return lines.map(function(ln){
-      ln=ln.replace(/[.،؛]+$/,"").trim();
-      if(id==="objs"){
-        if(!/^(تعزيز|تنمية|تفعيل|رفع|توضيح|إكساب|تحقيق|نشر|مناقشة|تهيئة|تطوير|ترسيخ|متابعة|بناء|إبراز)/.test(ln))ln="تعزيز "+ln;
-      }else{
-        if(!/^(التأكيد|الاستمرار|متابعة|تفعيل|تخصيص|إشراك|توثيق|تعميم|عقد|إعداد|رفع|تعزيز|توجيه|مراعاة)/.test(ln))ln="متابعة "+ln;
-      }
-      return ln+".";
-    });
-  }
-  if(id==="objs"){
-    return [
-      "التعريف بأهمية "+tp+" وأثرها الإيجابي في البيئة المدرسية.",
-      "تنمية وعي "+tg+" بأساليب التطبيق الفعّال خلال "+pt+".",
-      "تبادل الخبرات والممارسات التربوية الداعمة لموضوع "+tp+".",
-      "تعزيز الشراكة والتفاعل الإيجابي لتحقيق مخرجات تعليمية متميزة."
-    ];
-  }
-  return [
-    "الاستمرار في تفعيل البرامج والمبادرات المرتبطة بموضوع "+tp+".",
-    "متابعة تطبيق مخرجات "+pt+" وتقييم أثرها لدى "+tg+".",
-    "توثيق الشواهد والممارسات المتميزة وتعميمها للاستفادة منها.",
-    "رفع مستوى التنسيق والتعاون بين منسوبي المدرسة لتعزيز استدامة الأثر."
-  ];
+var aiTargetId="objs";
+function buildAiPrompt(id,inst){
+  var nm=id==="objs"?"الأهداف":"التوصيات",ta=$(id),t=ta.value.trim();
+  var ctx=[
+    "الفئة: "+($("cat").value.trim()||"غير محددة"),
+    "عنوان التقرير: "+($("title").value.trim()||"غير محدد"),
+    "موضوع الجلسة: "+($("topic").value.trim()||"غير محدد"),
+    "التخصص: "+($("spec").value.trim()||"عام"),
+    "الفئة المستهدفة: "+($("target").value.trim()||"غير محددة"),
+    "نوع البرنامج: "+($("ptype").value==="أخرى"&&$("ptypeOther").value.trim()?$("ptypeOther").value.trim():$("ptype").value)
+  ].join("\n");
+  var req=inst?("توجيه المستخدم المطلوب تنفيذه بدقة:\n"+inst):"";
+  var base=t?("النص الحالي في خانة "+nm+":\n"+t+"\n\nالمطلوب: أعد صياغة "+nm+" وتطويرها بما يتوافق تماماً مع موضوع الجلسة وعنوان التقرير"+(inst?" وتوجيه المستخدم":"")+" بأسلوب تربوي سعودي رسمي موجز."):("المطلوب: اقترح 4 من "+nm+" الدقيقة والمناسبة تماماً لموضوع الجلسة وعنوان التقرير"+(inst?" وتوجيه المستخدم":"")+" بأسلوب تربوي سعودي رسمي موجز.");
+  return "أنت خبير تربوي في إعداد التقارير المدرسية الرسمية في المملكة العربية السعودية.\n\nبيانات التقرير:\n"+ctx+"\n\n"+(req?req+"\n\n":"")+base+"\n\nاكتب كل بند في سطر مستقل دون ترقيم أو رموز أو مقدمات أو شرح إضافي.";
 }
-function callAi(p,id,t){
-  var k=$("aiKey")?$("aiKey").value.trim():"";
-  if(!k)return Promise.resolve({lines:smartDraft(id,t),mode:"local"});
-  return fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(k),{
+document.querySelectorAll(".ai").forEach(function(b){b.onclick=function(){
+  aiTargetId=b.dataset.ai;
+  var nm=aiTargetId==="objs"?"الأهداف":"التوصيات";
+  $("aiTitle").textContent="مساعد الذكاء الاصطناعي — صياغة "+nm;
+  $("aiCtx").textContent="العنوان: "+($("title").value.trim()||"—")+" | الموضوع: "+($("topic").value.trim()||"—")+" | الفئة المستهدفة: "+($("target").value.trim()||"—");
+  $("aiKeyModal").value=$("aiKey")?$("aiKey").value:"";
+  $("aiMsg").textContent="";
+  $("aiModal").hidden=false;
+  $("aiPrompt").focus();
+}});
+$("aiClose").onclick=function(){$("aiModal").hidden=true};
+$("aiCopy").onclick=function(){
+  var p=buildAiPrompt(aiTargetId,$("aiPrompt").value.trim());
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(p).then(function(){$("aiMsg").textContent="تم نسخ الأمر الجاهز، الصقه في Gemini أو أي أداة ذكاء اصطناعي."}).catch(function(){$("aiMsg").textContent="تعذّر النسخ التلقائي."});
+  }else{
+    var ta=document.createElement("textarea");ta.value=p;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("aiMsg").textContent="تم نسخ الأمر الجاهز."}catch(e){$("aiMsg").textContent="تعذّر النسخ."}ta.remove();
+  }
+};
+$("aiRun").onclick=function(){
+  var k=$("aiKeyModal").value.trim();
+  if($("aiKey")){$("aiKey").value=k;save()}
+  if(!k){
+    $("aiMsg").textContent="للتفكير والصياغة المخصصة حسب أمرك، أدخل مفتاح Gemini API المجاني أعلاه أو اضغط «نسخ الأمر».";
+    $("aiKeyModal").focus();return;
+  }
+  var p=buildAiPrompt(aiTargetId,$("aiPrompt").value.trim()),btn=$("aiRun"),ta=$(aiTargetId);
+  btn.disabled=true;$("aiMsg").textContent="جارٍ التفكير والصياغة…";
+  fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(k),{
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({contents:[{parts:[{text:p}]}]})
@@ -154,23 +174,15 @@ function callAi(p,id,t){
     return res.json();
   }).then(function(data){
     var txt=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text||"";
-    var L=txt.split(/\n+/).map(function(x){return x.replace(/^[\s\d\-\*•\.\)\u0660-\u0669]+/,"").trim()}).filter(Boolean);
+    var L=txt.split(/\r?\n+/).map(function(x){return x.replace(/^[\s\d\-\*•\.\)\u0660-\u0669]+/,"").trim()}).filter(Boolean);
     if(!L.length)throw new Error("empty");
-    return {lines:L,mode:"api"};
-  });
-}
-document.querySelectorAll(".ai").forEach(function(b){b.onclick=function(){
-  var id=b.dataset.ai,ta=$(id),nm=id==="objs"?"الأهداف":"التوصيات",t=ta.value.trim();
-  var p="أنت مساعد لصياغة التقارير المدرسية الرسمية في السعودية بلغة عربية فصحى مهنية موجزة.\nالفئة: "+$("cat").value+"\nنوع التقرير: "+$("title").value+"\nموضوع الجلسة: "+$("topic").value+"\nالفئة المستهدفة: "+$("target").value+"\n"+(t?"أعد صياغة "+nm+" التالية بأسلوب مهني موجز مع الحفاظ على المعنى، بنفس العدد تقريباً:\n"+t:"اقترح 4 من "+nm+" المناسبة لهذه الجلسة.")+"\nاكتب كل بند في سطر مستقل دون ترقيم أو رموز أو شرح إضافي.";
-  b.disabled=true;msg("جارٍ الصياغة…");
-  callAi(p,id,t).then(function(r){
-    ta.value=r.lines.join("\n");save();
-    msg(r.mode==="api"?"تمت الصياغة بالذكاء الاصطناعي، راجعها وعدّل.":"تمت الصياغة الذكية، راجعها وعدّل.");
-  }).catch(function(){
-    ta.value=smartDraft(id,t).join("\n");save();
-    msg("تعذّر الاتصال بـ Gemini؛ تم تطبيق الصياغة الذكية المدمجة.");
-  }).then(function(){b.disabled=false});
-}});
+    ta.value=L.join("\n");save();
+    $("aiModal").hidden=true;
+    msg("تمت الصياغة بالذكاء الاصطناعي، راجعها وعدّل.");
+  }).catch(function(err){
+    $("aiMsg").textContent="تعذّر الاتصال بـ Gemini ("+(err&&err.message?err.message:"تحقق من المفتاح أو الاتصال")+").";
+  }).then(function(){btn.disabled=false});
+};
 
 /* Word */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -202,17 +214,16 @@ function build(){
   if(IM.length){x+=P("شواهد الاجتماع:",{b:1,bf:100});var rw=[];
     for(var i=0;i<IM.length;i+=2){rw.push([0,1].map(function(j){var m=IM[i+j];if(!m)return C(P(""),4819);var cx=2700000,cy=Math.round(cx*m.h/m.w);if(cy>2300000){cy=2300000;cx=Math.round(cy*m.w/m.h)}return C(PIC("rIdI"+(i+j),cx,cy,1),4819)}).join(""))}
     x+=TB(rw,[4819,4819])}
-  var t=L(v.tchs),s=L(v.stus),n=Math.max(t.length,s.length);if(n)x+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+head(v)+P("كشف أسماء الحضور:",{b:1,sz:26,bf:100});
-  var sp=function(ln){var m=ln.split(/\s*(?:-|–|\||\/)\s*/);return {nm:m[0]||"",cl:m.slice(1).join(" - ")}};
-  var tSig=$("tchSig").checked,sSig=$("stuSig").checked,sCls=v.stuClass;
+  var t=L(v.tchs),sN=L(v.stus),sC=v.stuClasses.split(/\r?\n/),s=sN.map(function(nm,idx){return {nm:nm,cl:(sC[idx]||"").trim()}}),n=Math.max(t.length,s.length);if(n)x+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+head(v)+P("كشف أسماء الحضور:",{b:1,sz:26,bf:100});
+  var tSig=$("tchSig").checked,sSig=$("stuSig").checked,hasSCls=!!v.stuClasses.trim();
   var sd=[];
-  if(t.length)sd.push({lb:"اسم المعلم",list:t,cls:false,clsVal:"",sig:tSig});
-  if(s.length)sd.push({lb:"اسم الطالب",list:s,cls:!!sCls,clsVal:sCls,sig:sSig});
+  if(t.length)sd.push({lb:"اسم المعلم",list:t.map(function(nm){return {nm:nm,cl:""}}),cls:false,sig:tSig});
+  if(s.length)sd.push({lb:"اسم الطالب",list:s,cls:hasSCls,sig:sSig});
   var gw=function(q){var two=sd.length>1;if(q.cls&&q.sig)return two?[500,1919,1100,1300]:[600,4438,2000,2600];if(q.cls||q.sig)return two?[500,2519,1800]:[600,5438,3600];return two?[500,4319]:[600,9038]};
   var grid=[];sd.forEach(function(q){q.w=gw(q);grid=grid.concat(q.w)});
   var hd=function(a,w){return C(T(a,{col:"FFFFFF"}),w,{f:NV})};
   var rows=[sd.map(function(q){var i=0,out=hd("م",q.w[i++])+hd(q.lb,q.w[i++]);if(q.cls)out+=hd("الصف",q.w[i++]);if(q.sig)out+=hd("التوقيع",q.w[i++]);return out}).join("")];
-  for(var k=0;k<n;k++)rows.push(sd.map(function(q){var i=0,raw=q.list[k]||"",p=q.cls?sp(raw):{nm:raw,cl:""},clVal=q.cls&&raw?(p.cl||q.clsVal):"",out=C(T(raw?String(k+1):""),q.w[i++])+C(T(p.nm),q.w[i++]);if(q.cls)out+=C(T(clVal),q.w[i++]);if(q.sig)out+=C(P(""),q.w[i++]);return out}).join(""));
+  for(var k=0;k<n;k++)rows.push(sd.map(function(q){var i=0,it=q.list[k],out=C(T(it?String(k+1):""),q.w[i++])+C(T(it?it.nm:""),q.w[i++]);if(q.cls)out+=C(T(it?it.cl:""),q.w[i++]);if(q.sig)out+=C(P(""),q.w[i++]);return out}).join(""));
   if(n)x+=TB(rows,grid);
   var sg=function(a,b,w){return C(P(a,{b:1})+P("الاسم: "+b)+P("التوقيع:",{bf:120}),w)};
   x+=P("",{af:300})+(v.ex?TB([sg(v.exl||"المنفذ",v.ex,4819)+sg(v.prl||"مدير المدرسة",v.pr,4819)],[4819,4819],1):TB([sg(v.prl||"مدير المدرسة",v.pr,9638)],[9638],1));
@@ -225,12 +236,12 @@ function H(){var v={},e=esc;IDS.forEach(function(i){v[i]=$(i).value.trim()});
  (function(){var r='';for(var pi=0;pi<PT.length;pi+=6){r+='<tr>'+(pi?'':'<td class="tl" rowspan="'+Math.ceil(PT.length/6)+'" style="width:15%">نوع البرنامج</td>')+PT.slice(pi,pi+6).map(function(o){var lb=o==='أخرى'&&v.ptype==='أخرى'&&v.ptypeOther?'أخرى: '+e(v.ptypeOther):o;return '<td style="font-size:12px">'+(v.ptype===o?'☑ ':'☐ ')+lb+'</td>'}).join('')+'</tr>'}return '<table>'+r+'</table>'})()+
  bx('أهداف الاجتماع',L(v.objs))+bx('التوصيات',L(v.recs));
  if(IM.length){p1+='<p>شواهد الاجتماع:</p><table>';for(var i=0;i<IM.length;i+=2){p1+='<tr>'+[0,1].map(function(j){var m=IM[i+j];return '<td style="height:190px">'+(m?'<img src="'+m.d+'" style="max-width:330px;max-height:175px">':'')+'</td>'}).join('')+'</tr>'}p1+='</table>'}
- var t=L(v.tchs),s=L(v.stus),n=Math.max(t.length,s.length),h=function(a){return '<td class="nv">'+a+'</td>'},sp=function(ln){var m=ln.split(/\s*(?:-|–|\||\/)\s*/);return {nm:m[0]||'',cl:m.slice(1).join(' - ')}};
- var tSig=$("tchSig").checked,sSig=$("stuSig").checked,sCls=v.stuClass,sd=[];
- if(t.length)sd.push({lb:'اسم المعلم',list:t,cls:false,clsVal:'',sig:tSig});
- if(s.length)sd.push({lb:'اسم الطالب',list:s,cls:!!sCls,clsVal:sCls,sig:sSig});
+ var t=L(v.tchs),sN=L(v.stus),sC=v.stuClasses.split(/\r?\n/),s=sN.map(function(nm,idx){return {nm:nm,cl:(sC[idx]||"").trim()}}),n=Math.max(t.length,s.length),h=function(a){return '<td class="nv">'+a+'</td>'};
+ var tSig=$("tchSig").checked,sSig=$("stuSig").checked,hasSCls=!!v.stuClasses.trim(),sd=[];
+ if(t.length)sd.push({lb:'اسم المعلم',list:t.map(function(nm){return {nm:nm,cl:''}}),cls:false,sig:tSig});
+ if(s.length)sd.push({lb:'اسم الطالب',list:s,cls:hasSCls,sig:sSig});
  var r='<tr>'+sd.map(function(q){return h('م')+h(q.lb)+(q.cls?h('الصف'):'')+(q.sig?h('التوقيع'):'')}).join('')+'</tr>';
- for(var k=0;k<n;k++)r+='<tr>'+sd.map(function(q){var raw=q.list[k]||'',p=q.cls?sp(raw):{nm:raw,cl:''},clVal=q.cls&&raw?(p.cl||q.clsVal):'';return '<td>'+(raw?k+1:'')+'</td><td>'+e(p.nm)+'</td>'+(q.cls?'<td>'+e(clVal)+'</td>':'')+(q.sig?'<td></td>':'')}).join('')+'</tr>';
+ for(var k=0;k<n;k++)r+='<tr>'+sd.map(function(q){var it=q.list[k];return '<td>'+(it?k+1:'')+'</td><td>'+e(it?it.nm:'')+'</td>'+(q.cls?'<td>'+e(it?it.cl:'')+'</td>':'')+(q.sig?'<td></td>':'')}).join('')+'</tr>';
  var sg=function(a,b){return '<td style="text-align:right"><b>'+a+'</b><br>الاسم: '+e(b)+'<br><br>التوقيع:</td>'};
  var sig='<table class="nb"><tr>'+(v.ex?sg(e(v.exl||'المنفذ'),v.ex):'')+sg(e(v.prl||'مدير المدرسة'),v.pr)+'</tr></table>',p2=n?hd+'<p>كشف أسماء الحضور:</p><table style="table-layout:auto">'+r+'</table><br><br>'+sig:'';if(!n)p1+='<br>'+sig;
  return '<div class="pg">'+p1+'<div class="ba"></div></div>'+(n?'<div class="pg">'+p2+'<div class="ba"></div></div>':'')}
@@ -245,7 +256,7 @@ function mkPdf(){var r=$("rep");r.innerHTML=H();var pdf=new jspdf.jsPDF({unit:"p
   return pr.then(function(){r.innerHTML="";return pdf.output("blob")})}
 $("shr").onclick=function(){
   if(!window.jspdf||!window.html2canvas){msg("تعذّر تحميل أدوات PDF.");return}
-  var k=IDS.map(function(i){return $(i).value}).join("|")+IM.map(function(m){return m.d.length}).join(","),cached=!!(SH&&SK===k),p;
+  var k=IDS.map(function(i){return $(i).value}).join("|")+CHKS.map(function(c){return $(c).checked}).join(",")+IM.map(function(m){return m.d.length}).join(","),cached=!!(SH&&SK===k),p;
   if(cached)p=Promise.resolve(SH);else{msg("جارٍ تجهيز الملف…");p=mkPdf().then(function(b){SH=new File([b],pname(),{type:"application/pdf"});SK=k;return SH})}
   p.then(function(f){
     if(!navigator.share||!navigator.canShare||!navigator.canShare({files:[f]}))return Promise.reject({name:"unsup"});

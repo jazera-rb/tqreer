@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>أداة إعداد التقارير المدرسية</title>
-<meta name="description" content="   أداة خاصة بثانوية الجزيرة بالرياض من تصميم الاستاذ سلطان الوقداني">
+<meta name="description" content="أداة عربية لإعداد تقارير الجلسات والبرامج المدرسية وتصديرها إلى Word وPDF">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--tx:#1c2430;--mut:#667085;--bd:#d6dce4;--ac:#12a8a5;--nv:#17495f;--on:#fff;--chip:#e0f3f2;--in:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -59,9 +59,9 @@ textarea{min-height:96px;resize:vertical}.g2{display:grid;grid-template-columns:
 <div class="opts-row"><label class="chk"><input type="checkbox" id="stuSig" checked> خانة التوقيع</label></div></div></div></section>
 <section><h2>التوقيع</h2><div class="g2"><div><label for="exl">مسمى المنفذ</label><input id="exl" list="l-exl"></div><div><label for="ex">اسم المنفذ</label><input id="ex"></div><div><label for="prl">مسمى المعتمد</label><input id="prl" list="l-prl"></div><div><label for="pr">اسم المعتمد</label><input id="pr"></div></div></section>
 </main>
-<div class="bar"><button class="go" type="button" id="prv">👁 معاينة</button><button class="go" type="button" id="exp">📝 Word</button><button class="go" type="button" id="pdf">📄 PDF</button><button class="go" type="button" id="shr">↗️ مشاركة</button><span id="msg" aria-live="polite"></span></div>
+<div class="bar"><button class="go" type="button" id="prv">👁 معاينة</button><button class="go" type="button" id="exp">📝 Word</button><button class="go" type="button" id="pdf">📄 PDF</button><button class="go" type="button" id="img">🖼️ صورة</button><button class="go" type="button" id="shr">↗️ مشاركة</button><span id="msg" aria-live="polite"></span></div>
 <div id="rep" aria-hidden="true"></div>
-<div id="pv" hidden><div id="pvb"><button class="go" id="pvx" type="button">إغلاق</button><button class="go" id="pvp" type="button">تصدير PDF</button><button class="go" id="pvd" type="button">تصدير Word</button></div><div id="pvs"><div id="pvw"></div></div></div>
+<div id="pv" hidden><div id="pvb"><button class="go" id="pvx" type="button">إغلاق</button><button class="go" id="pvp" type="button">تصدير PDF</button><button class="go" id="pvi" type="button">تصدير صورة</button><button class="go" id="pvd" type="button">تصدير Word</button></div><div id="pvs"><div id="pvw"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -192,7 +192,27 @@ $("shr").onclick=function(){
     if(n==="NotAllowedError"&&!cached&&SH){msg("الملف جاهز، اضغط «مشاركة» مرة أخرى.");return}
     if(SH&&dl){msg("المشاركة المباشرة غير متاحة هنا، احفظ الملف ثم أرسله من الواتساب أو البريد.");dl.save({filename:SH.name,data:SH}).catch(function(){})}else msg("تعذّرت المشاركة.")})
 };
-$("pvp").onclick=function(){$("pdf").onclick()};$("pvd").onclick=function(){$("exp").onclick()};
+$("pvp").onclick=function(){$("pdf").onclick()};$("pvd").onclick=function(){$("exp").onclick()};$("pvi").onclick=function(){$("img").onclick()};
+$("img").onclick=function(){
+  if(!window.html2canvas){msg("تعذّر تحميل أداة الصور.");return}
+  if(!dl){msg("التصدير غير متاح هنا.");return}
+  msg("جارٍ تجهيز الصورة…");var r=$("rep");r.innerHTML=H();
+  var pages=[].slice.call(r.children),base=("تقرير "+($("title").value||"")).trim().replace(/[\\\/:*?"<>|]/g,"")||"تقرير";
+  var pr=Promise.resolve();
+  pages.forEach(function(pg,idx){
+    pr=pr.then(function(){
+      return html2canvas(pg,{scale:2,backgroundColor:"#ffffff"}).then(function(c){
+        return new Promise(function(res){
+          c.toBlob(function(b){
+            var fn=pages.length>1?(base+" - صفحة "+(idx+1)+".png"):(base+".png");
+            dl.save({filename:fn,data:b}).then(function(){setTimeout(res,idx<pages.length-1?300:0)}).catch(res);
+          },"image/png");
+        });
+      });
+    });
+  });
+  pr.then(function(){msg("تم حفظ الصورة.")}).catch(function(){msg("تعذّر إنشاء الصورة.")}).then(function(){r.innerHTML=""});
+};
 $("pdf").onclick=function(){
   if(!window.jspdf||!window.html2canvas){msg("تعذّر تحميل أدوات PDF.");return}if(!dl){msg("التصدير غير متاح هنا.");return}
   msg("جارٍ تجهيز PDF…");var r=$("rep");r.innerHTML=H();var pdf=new jspdf.jsPDF({unit:"pt",format:"a4"}),W=pdf.internal.pageSize.getWidth(),HH=pdf.internal.pageSize.getHeight(),first=true,pr=Promise.resolve();

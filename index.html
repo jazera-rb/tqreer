@@ -12,8 +12,8 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
 main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0}h1{font-size:1.3rem;margin:0}.clr{border:1px solid var(--bd);background:var(--card);color:#c0392b;border-radius:10px;padding:6px 12px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;white-space:nowrap}section,details{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 12px}
-h2,summary{font-size:1.02rem;margin:0 0 6px;color:var(--ac);font-weight:700}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}h1{font-size:1.3rem;margin:0}.top-acts{display:flex;flex-wrap:wrap;gap:6px}.clr,.rst{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 10px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}.clr{color:#c0392b}.rst{color:var(--nv)}.fw{position:relative;display:flex;align-items:center}.fw input,.fw select,.fw textarea{padding-left:32px}.fw.sel input,.fw.sel select{padding-left:48px}.fw-clr{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--mut);font:inherit;font-size:1.05rem;line-height:1;width:24px;height:24px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}.fw-clr:hover{background:var(--bg);color:#c0392b}.fw.ta .fw-clr{top:10px;transform:none}.fw.sel .fw-clr{left:26px}section,details{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+h2,summary{font-size:1.02rem;margin:0 0 6px;color:var(--ac);font-weight:700}.sec-hd{margin:0 0 6px}.h2-in{width:auto;min-width:170px;max-width:100%;font-size:1.02rem;font-weight:700;color:var(--ac);background:transparent;border:1px dashed var(--bd);border-radius:8px;padding:3px 9px}.lbl-in{width:auto;min-width:95px;max-width:100%;font-size:.86rem;color:var(--mut);background:transparent;border:1px dashed transparent;border-radius:6px;padding:2px 6px;margin:6px 0 2px;display:block}.lbl-in:hover,.lbl-in:focus{border-color:var(--bd);color:var(--tx);background:var(--in)}
 label{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;color:var(--mut);margin:8px 0 3px}
 input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:9px 10px}
 textarea{min-height:96px;resize:vertical}.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
@@ -30,7 +30,7 @@ textarea{min-height:96px;resize:vertical}.g2{display:grid;grid-template-columns:
 </head>
 <body>
 <main>
-<div class="top"><h1>أداة إعداد التقارير المدرسية</h1><button class="clr" type="button" id="clr" title="تفريغ الخانات ما عدا الترويسة">🗑️ تفريغ الخانات</button></div>
+<div class="top"><h1>أداة إعداد التقارير المدرسية</h1><div class="top-acts"><button class="rst" type="button" id="rstLbl" title="إعادة ضبط جميع العناوين للافتراضي">↺ إعادة ضبط العناوين</button><button class="clr" type="button" id="clr" title="تفريغ كل الخانات ما عدا الترويسة">🗑️ تفريغ كل الخانات</button></div></div>
 <p class="hint">كل خانة فيها قائمة اقتراحات، ويمكنك الكتابة بحرية. يُحفظ النص على جهازك تلقائياً (الصور لا تُحفظ).</p>
 <details><summary>الترويسة (تُعبأ مرة واحدة)</summary>
 <input id="h1" aria-label="سطر 1"><input id="h2" aria-label="سطر 2"><input id="h3" aria-label="سطر 3"><input id="h4" aria-label="سطر 4">
@@ -38,20 +38,22 @@ textarea{min-height:96px;resize:vertical}.g2{display:grid;grid-template-columns:
 <section><h2>بيانات الجلسة</h2>
 <label for="cat">الفئة (الشريط العلوي)</label><input id="cat" list="l-cat">
 <label for="title">عنوان التقرير (يظهر بعد كلمة «تقرير»)</label><input id="title" list="l-title">
-<label for="topic">موضوع الجلسة</label><input id="topic" list="l-topic">
-<div class="g2"><div><label for="loc">موقع التنفيذ</label><input id="loc" list="l-loc"></div>
-<div><label for="spec">التخصص</label><input id="spec" list="l-spec"></div>
-<div><label for="target">نوع الفئة المستهدفة</label><input id="target" list="l-target"></div>
-<div><label for="ptype">نوع البرنامج</label><select id="ptype"></select><input id="ptypeOther" placeholder="اكتب نوع البرنامج" style="margin-top:6px;display:none"></div>
+<input id="topicLbl" class="lbl-in" aria-label="عنوان موضوع الجلسة"><input id="topic" list="l-topic">
+<div class="g2"><div><input id="locLbl" class="lbl-in" aria-label="عنوان موقع التنفيذ"><input id="loc" list="l-loc"></div>
+<div><input id="specLbl" class="lbl-in" aria-label="عنوان التخصص"><input id="spec" list="l-spec"></div>
+<div><input id="targetLbl" class="lbl-in" aria-label="عنوان الفئة المستهدفة"><input id="target" list="l-target"></div>
+<div><input id="ptypeLbl" class="lbl-in" aria-label="عنوان نوع البرنامج"><select id="ptype"></select><input id="ptypeOther" placeholder="اكتب نوع البرنامج" style="margin-top:6px;display:none"></div>
 <div><label for="gdate">التاريخ الميلادي</label><input id="gdate" type="date"></div>
-<div><label for="day">اليوم</label><select id="day"></select></div></div>
-<label for="hijri">التاريخ الهجري (يُحسب تلقائياً ويمكن تعديله)</label><input id="hijri"></section>
-<section><h2>الأهداف</h2>
+<div><input id="dayLbl" class="lbl-in" aria-label="عنوان اليوم"><select id="day"></select></div></div>
+<input id="dateLbl" class="lbl-in" aria-label="عنوان التاريخ"><input id="hijri" placeholder="التاريخ الهجري (يُحسب عند اختيار التاريخ الميلادي)"></section>
+<section><div class="sec-hd"><input id="rtextLbl" class="h2-in" aria-label="عنوان نص التقرير"></div>
+<label for="rtext">اكتب نص التقرير</label><textarea id="rtext"></textarea></section>
+<section><div class="sec-hd"><input id="objsLbl" class="h2-in" aria-label="عنوان الأهداف"></div>
 <label for="objs">اكتب كل هدف في سطر</label><textarea id="objs"></textarea></section>
-<section><h2>التوصيات</h2>
+<section><div class="sec-hd"><input id="recsLbl" class="h2-in" aria-label="عنوان التوصيات"></div>
 <label for="recs">اكتب كل توصية في سطر</label><textarea id="recs"></textarea></section>
-<section><h2>الشواهد (صور)</h2><input id="imgs" type="file" accept="image/*" multiple><div class="ph" id="ph"></div></section>
-<section><h2>كشف الحضور</h2>
+<section><div class="sec-hd"><input id="imgsLbl" class="h2-in" aria-label="عنوان الشواهد"></div><input id="imgs" type="file" accept="image/*" multiple><div class="ph" id="ph"></div></section>
+<section><div class="sec-hd"><input id="attLbl" class="h2-in" aria-label="عنوان كشف الحضور"></div>
 <div class="g2"><div><label for="tchs">أسماء المعلمين (اسم في كل سطر)</label><textarea id="tchs"></textarea>
 <div class="opts-row"><label class="chk"><input type="checkbox" id="tchSig" checked> خانة التوقيع</label></div></div>
 <div><div class="g2-stu"><div><label for="stus">أسماء الطلاب (اسم في كل سطر)</label><textarea id="stus"></textarea></div>
@@ -78,29 +80,47 @@ exl:["المنفذ","رائد النشاط","الموجه الطلابي","ال�
 prl:["مدير المدرسة","مديرة المدرسة","وكيل المدرسة","المشرف التربوي"]};
 Object.keys(DL).forEach(function(k){var d=document.createElement("datalist");d.id="l-"+k;d.innerHTML=DL[k].map(function(x){return "<option value=\""+x+"\">"}).join("");document.body.appendChild(d)});
 var PT=["ورشة عمل","لقاء","تقرير اجتماع","حلقة نقاش","تبادل زيارات","دورة تدريبية","محاضرة","ندوة","مبادرة","مسابقة","فعالية","أخرى"],DY=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
-function opts(a){return a.map(function(x){return "<option>"+x+"</option>"}).join("")}
-$("ptype").innerHTML=opts(PT);$("day").innerHTML=opts(DY);
-var IDS=["h1","h2","h3","h4","cat","title","topic","loc","spec","target","ptype","ptypeOther","gdate","day","hijri","objs","recs","tchs","stus","stuClasses","exl","ex","prl","pr"],CHKS=["tchSig","stuSig"],K="rpt-v2",IM=[];
-var DEF={h1:"المملكة العربية السعودية",h2:"وزارة التعليم",h3:"الإدارة العامة للتعليم بمنطقة الرياض",h4:"ثانوية الجزيرة",cat:"",title:"",spec:"عام",exl:"المنفذ",prl:"مدير المدرسة"};
+function opts(a,ph){return "<option value=\"\">"+ph+"</option>"+a.map(function(x){return "<option>"+x+"</option>"}).join("")}
+$("ptype").innerHTML=opts(PT,"— اختر نوع البرنامج —");$("day").innerHTML=opts(DY,"— اختر اليوم —");
+var IDS=["h1","h2","h3","h4","cat","title","topicLbl","topic","locLbl","loc","specLbl","spec","targetLbl","target","ptypeLbl","ptype","ptypeOther","gdate","dayLbl","day","dateLbl","hijri","rtextLbl","rtext","objsLbl","objs","recsLbl","recs","imgsLbl","attLbl","tchs","stus","stuClasses","exl","ex","prl","pr"],CHKS=["tchSig","stuSig"],K="rpt-v2",IM=[];
+var DEF={h1:"المملكة العربية السعودية",h2:"وزارة التعليم",h3:"الإدارة العامة للتعليم بمنطقة الرياض",h4:"ثانوية الجزيرة",cat:"",title:"",topicLbl:"موضوع الجلسة",locLbl:"موقع التنفيذ",specLbl:"التخصص",spec:"",targetLbl:"نوع الفئة المستهدفة",ptypeLbl:"نوع البرنامج",dayLbl:"اليوم",dateLbl:"التاريخ",rtextLbl:"نص التقرير",objsLbl:"أهداف الاجتماع",recsLbl:"التوصيات",imgsLbl:"شواهد الاجتماع",attLbl:"كشف الحضور",exl:"المنفذ",prl:"مدير المدرسة"};
 var DEF_CHK={tchSig:true,stuSig:true};
 var tm;function save(){clearTimeout(tm);tm=setTimeout(function(){try{var s={};IDS.forEach(function(i){s[i]=$(i).value});CHKS.forEach(function(c){s[c]=$(c).checked});localStorage.setItem(K,JSON.stringify(s))}catch(e){}},400)}
 document.addEventListener("input",save);document.addEventListener("change",save);
 var st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 IDS.forEach(function(i){var v=st[i]!=null?st[i]:DEF[i];if(v!=null)$(i).value=v});
 CHKS.forEach(function(c){$(c).checked=st[c]!=null?!!st[c]:DEF_CHK[c]});
-function syncPtypeOther(){$("ptypeOther").style.display=$("ptype").value==="أخرى"?"":"none"}
-$("ptype").addEventListener("change",syncPtypeOther);syncPtypeOther();
+function syncPtypeOther(){var el=$("ptypeOther"),w=el.parentNode&&el.parentNode.classList.contains("fw")?el.parentNode:el;w.style.display=$("ptype").value==="أخرى"?"":"none"}
+$("ptype").addEventListener("change",syncPtypeOther);
+["h1","h2","h3","h4","cat","title","topic","loc","spec","target","ptype","ptypeOther","gdate","day","hijri","rtext","objs","recs","tchs","stus","stuClasses","exl","ex","prl","pr"].forEach(function(id){
+  var el=$(id);if(!el)return;
+  var w=document.createElement("div");w.className="fw"+(el.tagName==="TEXTAREA"?" ta":"")+(el.tagName==="SELECT"?" sel":"");
+  if(el.style.marginTop){w.style.marginTop=el.style.marginTop;el.style.marginTop=""}
+  el.parentNode.insertBefore(w,el);w.appendChild(el);
+  var b=document.createElement("button");b.type="button";b.className="fw-clr";b.title="تفريغ";b.setAttribute("aria-label","تفريغ");b.textContent="×";
+  b.onclick=function(){
+    el.value="";
+    if(id==="gdate")dd();
+    if(id==="ptype"){ $("ptypeOther").value=""; syncPtypeOther(); }
+    save();
+  };
+  w.appendChild(b);
+});
+syncPtypeOther();
+$("rstLbl").onclick=function(){
+  ["topicLbl","locLbl","specLbl","targetLbl","ptypeLbl","dayLbl","dateLbl","rtextLbl","objsLbl","recsLbl","imgsLbl","attLbl","exl","prl"].forEach(function(i){$(i).value=DEF[i]});
+  save();msg("تمت إعادة ضبط العناوين للافتراضي.");
+};
 if(!$("stus").value&&Array.isArray(st.stuRows)&&st.stuRows.length){$("stus").value=st.stuRows.map(function(r){return r.nm||""}).filter(Boolean).join("\n");$("stuClasses").value=st.stuRows.map(function(r){return r.cl||""}).join("\n").trim()}
-function dd(){var v=$("gdate").value;if(!v)return;var d=new Date(v+"T12:00:00");
+function dd(){var v=$("gdate").value;if(!v){$("day").value="";$("hijri").value="";save();return}var d=new Date(v+"T12:00:00");
   $("day").value=new Intl.DateTimeFormat("ar-SA",{weekday:"long"}).format(d);
   var p={};new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(d).forEach(function(x){p[x.type]=x.value});
   $("hijri").value=p.year.replace(/\D/g,"")+"/"+p.month+"/"+p.day;save()}
 $("gdate").addEventListener("change",dd);
-if(!$("gdate").value){$("gdate").value=new Date().toISOString().slice(0,10);dd()}
 $("clr").onclick=function(){
-  ["cat","title","topic","loc","spec","target","objs","recs","tchs","stus","stuClasses","ex","pr"].forEach(function(i){$(i).value=""});
-  $("exl").value=DEF.exl;$("prl").value=DEF.prl;$("ptype").value=PT[0];$("ptypeOther").value="";syncPtypeOther();
-  $("gdate").value=new Date().toISOString().slice(0,10);dd();
+  ["cat","title","topic","loc","spec","target","ptype","ptypeOther","gdate","day","hijri","rtext","objs","recs","tchs","stus","stuClasses","ex","pr"].forEach(function(i){$(i).value=""});
+  ["topicLbl","locLbl","specLbl","targetLbl","ptypeLbl","dayLbl","dateLbl","rtextLbl","objsLbl","recsLbl","imgsLbl","attLbl","exl","prl"].forEach(function(i){$(i).value=DEF[i]});
+  syncPtypeOther();
   CHKS.forEach(function(c){$(c).checked=DEF_CHK[c]});
   IM=[];ph();SH=null;SK="";save();
   msg("تم تفريغ الخانات مع الإبقاء على الترويسة.");
@@ -120,27 +140,46 @@ function C(x,w,o){o=o||{};return '<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/
 function TB(rows,g,nb){var b=nb?"":["top","left","bottom","right","insideH","insideV"].map(function(n){return '<w:'+n+' w:val="single" w:sz="4" w:space="0" w:color="333333"/>'}).join("");
   return '<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="9638" w:type="dxa"/><w:tblBorders>'+b+'</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>'+g.map(function(n){return '<w:gridCol w:w="'+n+'"/>'}).join("")+'</w:tblGrid>'+rows.map(function(r){return '<w:tr><w:trPr><w:cantSplit/></w:trPr>'+r+'</w:tr>'}).join("")+'</w:tbl>'+P("",{af:80})}
 function T(t,o){o=o||{};return P(t,{c:1,b:1,sz:o.sz||22,col:o.col,af:30})}
-function head(v){var t=[v.h1,v.h2,v.h3,v.h4].map(function(x){return P(x,{b:1,sz:20,af:0,c:1})}).join("");
+function head(v){var hl=[v.h1,v.h2,v.h3,v.h4].filter(Boolean),t=hl.length?hl.map(function(x){return P(x,{b:1,sz:20,af:0,c:1})}).join(""):P("");
   return TB([C(PIC("rIdL1",1400000,714000,1),2600)+C(t,4438)+C(PIC("rIdL2",950000,879000,1),2600)],[2600,4438,2600],1)}
 function box(lb,items){if(!items.length)return"";return TB(items.map(function(it,i){return C(i?P(""):P(lb,{c:1,b:1,col:"FFFFFF"}),1500,{f:TL,vm:i?"c":"r"})+C(P(it,{sz:24}),8138)}),[1500,8138])}
 function build(){
   var v={};IDS.forEach(function(i){v[i]=$(i).value.trim()});uid=0;var x=head(v);
-  x+=TB([C(P("تقرير "+v.title,{c:1,b:1,sz:38,col:"FFFFFF",af:60}),9638,{f:NV})],[9638]);
+  if(v.title)x+=TB([C(P("تقرير "+v.title,{c:1,b:1,sz:38,col:"FFFFFF",af:60}),9638,{f:NV})],[9638]);
   var lab=function(t){return C(T(t),1700,{f:LT})},lb2=function(t){return C(T(t),1900,{f:LT})};
-  x+=TB([C(P(v.cat,{c:1,b:1,col:"FFFFFF",sz:24}),9638,{f:TL,sp:4}),
-   lab("موضوع الجلسة")+C(T(v.topic),3119)+lb2("موقع التنفيذ")+C(T(v.loc),2919),
-   lab("التخصص")+C(T(v.spec),3119)+lb2("نوع الفئة المستهدفة")+C(T(v.target),2919),
-   lab("اليوم")+C(T(v.day),3119)+lb2("التاريخ")+C(T(v.hijri?v.hijri+" هـ":""),2919)],[1700,3119,1900,2919]);
-  var ptRows=[];
-  for(var pi=0;pi<PT.length;pi+=6){
-    ptRows.push(C(pi?P(""):T("نوع البرنامج",{col:"FFFFFF"}),1400,{f:TL,vm:pi?"c":"r"})+PT.slice(pi,pi+6).map(function(o){var lb=o==="أخرى"&&v.ptype==="أخرى"&&v.ptypeOther?"أخرى: "+v.ptypeOther:o;return C(T((v.ptype===o?"☑ ":"☐ ")+lb,{sz:20}),1373)}).join(""));
+  var meta=[];
+  if(v.topic)meta.push([v.topicLbl||"موضوع الجلسة",v.topic]);
+  if(v.loc)meta.push([v.locLbl||"موقع التنفيذ",v.loc]);
+  if(v.spec)meta.push([v.specLbl||"التخصص",v.spec]);
+  if(v.target)meta.push([v.targetLbl||"نوع الفئة المستهدفة",v.target]);
+  if(v.day)meta.push([v.dayLbl||"اليوم",v.day]);
+  if(v.hijri)meta.push([v.dateLbl||"التاريخ",v.hijri+" هـ"]);
+  if(v.cat||meta.length){
+    if(!meta.length){
+      x+=TB([C(P(v.cat,{c:1,b:1,col:"FFFFFF",sz:24}),9638,{f:TL})],[9638]);
+    }else{
+      var mrows=[];
+      if(v.cat)mrows.push(C(P(v.cat,{c:1,b:1,col:"FFFFFF",sz:24}),9638,{f:TL,sp:4}));
+      for(var mi=0;mi<meta.length;mi+=2){
+        var a=meta[mi],b=meta[mi+1];
+        if(b)mrows.push(lab(a[0])+C(T(a[1]),3119)+lb2(b[0])+C(T(b[1]),2919));
+        else mrows.push(lab(a[0])+C(T(a[1]),7938,{sp:3}));
+      }
+      x+=TB(mrows,[1700,3119,1900,2919]);
+    }
   }
-  x+=TB(ptRows,[1400,1373,1373,1373,1373,1373,1373]);
-  x+=box("أهداف الاجتماع",L(v.objs))+box("التوصيات",L(v.recs));
-  if(IM.length){x+=P("شواهد الاجتماع:",{b:1,bf:100});var rw=[];
+  if(v.ptype){
+    var ptRows=[];
+    for(var pi=0;pi<PT.length;pi+=6){
+      ptRows.push(C(pi?P(""):T(v.ptypeLbl||"نوع البرنامج",{col:"FFFFFF"}),1400,{f:TL,vm:pi?"c":"r"})+PT.slice(pi,pi+6).map(function(o){var lb=o==="أخرى"&&v.ptype==="أخرى"&&v.ptypeOther?"أخرى: "+v.ptypeOther:o;return C(T((v.ptype===o?"☑ ":"☐ ")+lb,{sz:20}),1373)}).join(""));
+    }
+    x+=TB(ptRows,[1400,1373,1373,1373,1373,1373,1373]);
+  }
+  x+=box(v.rtextLbl||"نص التقرير",L(v.rtext))+box(v.objsLbl||"أهداف الاجتماع",L(v.objs))+box(v.recsLbl||"التوصيات",L(v.recs));
+  if(IM.length){x+=P((v.imgsLbl||"شواهد الاجتماع")+":",{b:1,bf:100});var rw=[];
     for(var i=0;i<IM.length;i+=2){rw.push([0,1].map(function(j){var m=IM[i+j];if(!m)return C(P(""),4819);var cx=2700000,cy=Math.round(cx*m.h/m.w);if(cy>2300000){cy=2300000;cx=Math.round(cy*m.w/m.h)}return C(PIC("rIdI"+(i+j),cx,cy,1),4819)}).join(""))}
     x+=TB(rw,[4819,4819])}
-  var t=L(v.tchs),sN=L(v.stus),sC=v.stuClasses.split(/\r?\n/),s=sN.map(function(nm,idx){return {nm:nm,cl:(sC[idx]||"").trim()}}),n=Math.max(t.length,s.length);if(n)x+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+head(v)+P("كشف أسماء الحضور:",{b:1,sz:26,bf:100});
+  var t=L(v.tchs),sN=L(v.stus),sC=v.stuClasses.split(/\r?\n/),s=sN.map(function(nm,idx){return {nm:nm,cl:(sC[idx]||"").trim()}}),n=Math.max(t.length,s.length);if(n)x+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+head(v)+P((v.attLbl||"كشف الحضور")+":",{b:1,sz:26,bf:100});
   var tSig=$("tchSig").checked,sSig=$("stuSig").checked,hasSCls=!!v.stuClasses.trim();
   var sd=[];
   if(t.length)sd.push({lb:"اسم المعلم",list:t.map(function(nm){return {nm:nm,cl:""}}),cls:false,sig:tSig});
@@ -152,16 +191,33 @@ function build(){
   for(var k=0;k<n;k++)rows.push(sd.map(function(q){var i=0,it=q.list[k],out=C(T(it?String(k+1):""),q.w[i++])+C(T(it?it.nm:""),q.w[i++]);if(q.cls)out+=C(T(it?it.cl:""),q.w[i++]);if(q.sig)out+=C(P(""),q.w[i++]);return out}).join(""));
   if(n)x+=TB(rows,grid);
   var sg=function(a,b,w){return C(P(a,{b:1})+P("الاسم: "+b)+P("التوقيع:",{bf:120}),w)};
-  x+=P("",{af:300})+(v.ex?TB([sg(v.exl||"المنفذ",v.ex,4819)+sg(v.prl||"مدير المدرسة",v.pr,4819)],[4819,4819],1):TB([sg(v.prl||"مدير المدرسة",v.pr,9638)],[9638],1));
+  if(v.ex&&v.pr)x+=P("",{af:300})+TB([sg(v.exl||"المنفذ",v.ex,4819)+sg(v.prl||"مدير المدرسة",v.pr,4819)],[4819,4819],1);else if(v.ex)x+=P("",{af:300})+TB([sg(v.exl||"المنفذ",v.ex,9638)],[9638],1);else if(v.pr)x+=P("",{af:300})+TB([sg(v.prl||"مدير المدرسة",v.pr,9638)],[9638],1);
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>'+x+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="850" w:right="1134" w:bottom="850" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/><w:bidi/></w:sectPr></w:body></w:document>'}
 function H(){var v={},e=esc;IDS.forEach(function(i){v[i]=$(i).value.trim()});
- var hd='<table class="nb"><tr><td style="width:22%;text-align:right"><img src="data:image/png;base64,'+LG1+'" style="height:70px"></td><td style="width:56%;text-align:center">'+[v.h1,v.h2,v.h3,v.h4].map(function(x){return '<b style="font-size:12px;display:block">'+e(x)+'</b>'}).join('')+'</td><td style="width:22%;text-align:left"><img src="data:image/png;base64,'+LG2+'" style="height:78px"></td></tr></table>';
+ var hd='<table class="nb"><tr><td style="width:22%;text-align:right"><img src="data:image/png;base64,'+LG1+'" style="height:70px"></td><td style="width:56%;text-align:center">'+[v.h1,v.h2,v.h3,v.h4].filter(Boolean).map(function(x){return '<b style="font-size:12px;display:block">'+e(x)+'</b>'}).join('')+'</td><td style="width:22%;text-align:left"><img src="data:image/png;base64,'+LG2+'" style="height:78px"></td></tr></table>';
  var bx=function(lb,a){if(!a.length)return'';return '<table>'+a.map(function(t,i){return '<tr>'+(i?'':'<td class="tl" rowspan="'+a.length+'" style="width:16%">'+lb+'</td>')+'<td style="text-align:right">'+e(t)+'</td></tr>'}).join('')+'</table>'};
- var p1=hd+'<table><tr><td class="nv" style="font-size:26px;padding:10px">تقرير '+e(v.title)+'</td></tr></table>'+
- '<table><tr><td class="tl" colspan="4">'+e(v.cat)+'</td></tr><tr><td class="lt" style="width:18%">موضوع الجلسة</td><td>'+e(v.topic)+'</td><td class="lt" style="width:20%">موقع التنفيذ</td><td>'+e(v.loc)+'</td></tr><tr><td class="lt">التخصص</td><td>'+e(v.spec)+'</td><td class="lt">نوع الفئة المستهدفة</td><td>'+e(v.target)+'</td></tr><tr><td class="lt">اليوم</td><td>'+e(v.day)+'</td><td class="lt">التاريخ</td><td>'+e(v.hijri?v.hijri+' هـ':'')+'</td></tr></table>'+
- (function(){var r='';for(var pi=0;pi<PT.length;pi+=6){r+='<tr>'+(pi?'':'<td class="tl" rowspan="'+Math.ceil(PT.length/6)+'" style="width:15%">نوع البرنامج</td>')+PT.slice(pi,pi+6).map(function(o){var lb=o==='أخرى'&&v.ptype==='أخرى'&&v.ptypeOther?'أخرى: '+e(v.ptypeOther):o;return '<td style="font-size:12px">'+(v.ptype===o?'☑ ':'☐ ')+lb+'</td>'}).join('')+'</tr>'}return '<table>'+r+'</table>'})()+
- bx('أهداف الاجتماع',L(v.objs))+bx('التوصيات',L(v.recs));
- if(IM.length){p1+='<p>شواهد الاجتماع:</p><table>';for(var i=0;i<IM.length;i+=2){p1+='<tr>'+[0,1].map(function(j){var m=IM[i+j];return '<td style="height:190px">'+(m?'<img src="'+m.d+'" style="max-width:330px;max-height:175px">':'')+'</td>'}).join('')+'</tr>'}p1+='</table>'}
+ var meta=[];
+ if(v.topic)meta.push([e(v.topicLbl||'موضوع الجلسة'),v.topic]);
+ if(v.loc)meta.push([e(v.locLbl||'موقع التنفيذ'),v.loc]);
+ if(v.spec)meta.push([e(v.specLbl||'التخصص'),v.spec]);
+ if(v.target)meta.push([e(v.targetLbl||'نوع الفئة المستهدفة'),v.target]);
+ if(v.day)meta.push([e(v.dayLbl||'اليوم'),v.day]);
+ if(v.hijri)meta.push([e(v.dateLbl||'التاريخ'),v.hijri+' هـ']);
+ var mHtml='';
+ if(v.cat||meta.length){
+  mHtml='<table>';
+  if(v.cat)mHtml+='<tr><td class="tl" colspan="4">'+e(v.cat)+'</td></tr>';
+  for(var mi=0;mi<meta.length;mi+=2){
+   var a=meta[mi],b=meta[mi+1];
+   if(b)mHtml+='<tr><td class="lt" style="width:18%">'+a[0]+'</td><td>'+e(a[1])+'</td><td class="lt" style="width:20%">'+b[0]+'</td><td>'+e(b[1])+'</td></tr>';
+   else mHtml+='<tr><td class="lt" style="width:18%">'+a[0]+'</td><td colspan="3">'+e(a[1])+'</td></tr>';
+  }
+  mHtml+='</table>';
+ }
+ var p1=hd+(v.title?'<table><tr><td class="nv" style="font-size:26px;padding:10px">تقرير '+e(v.title)+'</td></tr></table>':'')+mHtml+
+ (v.ptype?(function(){var r='';for(var pi=0;pi<PT.length;pi+=6){r+='<tr>'+(pi?'':'<td class="tl" rowspan="'+Math.ceil(PT.length/6)+'" style="width:15%">'+e(v.ptypeLbl||'نوع البرنامج')+'</td>')+PT.slice(pi,pi+6).map(function(o){var lb=o==='أخرى'&&v.ptype==='أخرى'&&v.ptypeOther?'أخرى: '+e(v.ptypeOther):o;return '<td style="font-size:12px">'+(v.ptype===o?'☑ ':'☐ ')+lb+'</td>'}).join('')+'</tr>'}return '<table>'+r+'</table>'})():'')+
+ bx(e(v.rtextLbl||'نص التقرير'),L(v.rtext))+bx(e(v.objsLbl||'أهداف الاجتماع'),L(v.objs))+bx(e(v.recsLbl||'التوصيات'),L(v.recs));
+ if(IM.length){p1+='<p>'+e(v.imgsLbl||'شواهد الاجتماع')+':</p><table>';for(var i=0;i<IM.length;i+=2){p1+='<tr>'+[0,1].map(function(j){var m=IM[i+j];return '<td style="height:190px">'+(m?'<img src="'+m.d+'" style="max-width:330px;max-height:175px">':'')+'</td>'}).join('')+'</tr>'}p1+='</table>'}
  var t=L(v.tchs),sN=L(v.stus),sC=v.stuClasses.split(/\r?\n/),s=sN.map(function(nm,idx){return {nm:nm,cl:(sC[idx]||"").trim()}}),n=Math.max(t.length,s.length),h=function(a){return '<td class="nv">'+a+'</td>'};
  var tSig=$("tchSig").checked,sSig=$("stuSig").checked,hasSCls=!!v.stuClasses.trim(),sd=[];
  if(t.length)sd.push({lb:'اسم المعلم',list:t.map(function(nm){return {nm:nm,cl:''}}),cls:false,sig:tSig});
@@ -169,7 +225,7 @@ function H(){var v={},e=esc;IDS.forEach(function(i){v[i]=$(i).value.trim()});
  var r='<tr>'+sd.map(function(q){return h('م')+h(q.lb)+(q.cls?h('الصف'):'')+(q.sig?h('التوقيع'):'')}).join('')+'</tr>';
  for(var k=0;k<n;k++)r+='<tr>'+sd.map(function(q){var it=q.list[k];return '<td>'+(it?k+1:'')+'</td><td>'+e(it?it.nm:'')+'</td>'+(q.cls?'<td>'+e(it?it.cl:'')+'</td>':'')+(q.sig?'<td></td>':'')}).join('')+'</tr>';
  var sg=function(a,b){return '<td style="text-align:right"><b>'+a+'</b><br>الاسم: '+e(b)+'<br><br>التوقيع:</td>'};
- var sig='<table class="nb"><tr>'+(v.ex?sg(e(v.exl||'المنفذ'),v.ex):'')+sg(e(v.prl||'مدير المدرسة'),v.pr)+'</tr></table>',p2=n?hd+'<p>كشف أسماء الحضور:</p><table style="table-layout:auto">'+r+'</table><br><br>'+sig:'';if(!n)p1+='<br>'+sig;
+ var sig=(v.ex||v.pr)?'<table class="nb"><tr>'+(v.ex?sg(e(v.exl||'المنفذ'),v.ex):'')+(v.pr?sg(e(v.prl||'مدير المدرسة'),v.pr):'')+'</tr></table>':'',p2=n?hd+'<p>'+e(v.attLbl||'كشف الحضور')+':</p><table style="table-layout:auto">'+r+'</table>'+(sig?'<br><br>'+sig:''):'';if(!n&&sig)p1+='<br>'+sig;
  return '<div class="pg">'+p1+'<div class="ba"></div></div>'+(n?'<div class="pg">'+p2+'<div class="ba"></div></div>':'')}
 var dl=null;
 dl={save:function(o){var b=o.data instanceof Blob?o.data:new Blob([o.data]),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);return Promise.resolve()}};
